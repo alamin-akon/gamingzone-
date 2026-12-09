@@ -14,7 +14,7 @@ export default async function Page() {
   const products = await getProducts()
   return (
     <>
-      <SiteHeader />
+      <SiteHeader products={products} />
       <main>
         <Hero />
         <BentoSpecs />

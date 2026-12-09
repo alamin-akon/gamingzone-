@@ -9,5 +9,5 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   const { section } = await params
   if (!sections.includes(section)) notFound()
   const products = await getProducts()
-  return <><SiteHeader /><main><StorePage section={section} products={products} /></main><SiteFooter /></>
+  return <><SiteHeader products={products} /><main><StorePage section={section} products={products} /></main><SiteFooter /></>
 }
