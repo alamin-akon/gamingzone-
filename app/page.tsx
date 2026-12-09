@@ -6,14 +6,19 @@ import { Products } from '@/components/products'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 
-export default function Page() {
+import { getProducts } from '@/lib/cms'
+
+export const dynamic = 'force-dynamic'
+
+export default async function Page() {
+  const products = await getProducts()
   return (
     <>
       <SiteHeader />
       <main>
         <Hero />
         <BentoSpecs />
-        <Products />
+        <Products products={products} />
         <Builds />
         <Configurator />
       </main>
