@@ -4,8 +4,7 @@ import Image from 'next/image'
 import { useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { Cpu, HardDrive, MemoryStick, MonitorPlay, Plus } from 'lucide-react'
-import { useCart } from './cart-context'
+import { Cpu, HardDrive, MemoryStick, MonitorPlay } from 'lucide-react'
 import { Reveal } from './reveal'
 
 const BASE_PRICE = 1499
@@ -53,7 +52,6 @@ const groups = [
 ] as const
 
 export function Configurator() {
-  const { addToCart } = useCart()
   const [selection, setSelection] = useState<Record<string, number>>({ cpu: 1, gpu: 1, ram: 0, ssd: 1 })
   const priceRef = useRef<HTMLSpanElement>(null)
   const fpsRef = useRef<HTMLSpanElement>(null)
@@ -141,14 +139,7 @@ export function Configurator() {
               </div>
             </fieldset>
           ))}
-          <button
-            type="button"
-            onClick={() => addToCart('aurora-v1')}
-            className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-semibold uppercase tracking-wider text-primary-foreground transition-transform active:scale-95"
-          >
-            <Plus className="size-4" aria-hidden="true" />
-            Add to Cart
-          </button>
+          <p className="rounded-xl border bg-secondary p-4 text-sm text-muted-foreground">Custom build ordering will be available when checkout is connected.</p>
         </div>
       </div>
     </Reveal>

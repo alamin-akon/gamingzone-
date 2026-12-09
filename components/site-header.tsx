@@ -1,84 +1,24 @@
 'use client'
 
-import { Box, Heart, Search, ShoppingBag, User } from 'lucide-react'
+import Link from 'next/link'
+import { Box, GitCompareArrows, Heart, Menu, Search, ShoppingBag, User } from 'lucide-react'
+import type { Product } from '@/lib/cms'
+import { CartDrawer } from './cart-drawer'
 import { useCart } from './cart-context'
 
-const links = [
-  { href: '#specs', label: 'Architecture' },
-  { href: '#products', label: 'Shop' },
-  { href: '#builds', label: 'Builds' },
-  { href: '#configure', label: 'Configure' },
-]
-
-export function SiteHeader() {
-  const { count, wishlist } = useCart()
-
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl border bg-background/70 px-4 py-3 backdrop-blur-xl md:px-6">
-        <a href="#top" className="flex items-center gap-2" aria-label="VOLTCORE home">
-          <Box className="size-6 text-primary" aria-hidden="true" />
-          <span className="font-display text-lg font-bold tracking-widest">VOLTCORE</span>
-        </a>
-
-        <nav aria-label="Primary" className="hidden items-center gap-1 rounded-full border bg-secondary/60 p-1 md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-4 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-1">
-          <label className="hidden items-center gap-2 rounded-full border bg-secondary/60 px-3 py-1.5 lg:flex">
-            <span className="sr-only">Search products</span>
-            <Search className="size-4 text-muted-foreground" aria-hidden="true" />
-            <input
-              type="search"
-              placeholder="Search"
-              className="w-32 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-            />
-          </label>
-          <IconButton label={`Wishlist, ${wishlist.size} items`} badge={wishlist.size}>
-            <Heart className="size-5" aria-hidden="true" />
-          </IconButton>
-          <IconButton label={`Cart, ${count} items`} badge={count}>
-            <ShoppingBag className="size-5" aria-hidden="true" />
-          </IconButton>
-          <IconButton label="Account">
-            <User className="size-5" aria-hidden="true" />
-          </IconButton>
-        </div>
-      </div>
-    </header>
-  )
+export function SiteHeader({ products }: { products: Product[] }) {
+  const { count, wishlist, compare, openCart } = useCart()
+  return <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4"><div className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl border bg-background/90 px-4 py-3 backdrop-blur-xl md:px-6">
+    <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="VOLTCORE home"><Box className="size-6 text-primary" /><span className="font-display text-lg font-bold tracking-widest">VOLTCORE</span></Link>
+    <nav aria-label="Primary" className="hidden items-center gap-1 rounded-full border bg-secondary/60 p-1 md:flex">
+      <details className="group relative"><summary className="cursor-pointer list-none rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:text-foreground">Shop +</summary><div className="absolute left-0 top-full w-80 pt-4"><div className="flex flex-col gap-2 rounded-2xl border bg-card p-5 shadow-xl"><p className="text-xs uppercase tracking-widest text-primary">Explore hardware</p><Link className="py-1 text-sm hover:text-primary" href="/collections">All products</Link>{['GPUs', 'PCs', 'Peripherals', 'Monitors'].map((category) => <Link key={category} className="py-1 text-sm hover:text-primary" href={`/collections?category=${encodeURIComponent(category)}`}>{category}</Link>)}<Link href="/compare" className="border-t pt-3 text-sm hover:text-primary">Compare products</Link></div></div></details>
+      <Link href="/#builds" className="rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:text-foreground">Builds</Link><Link href="/#configure" className="rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:text-foreground">Configure</Link><Link href="/about" className="rounded-full px-4 py-1.5 text-sm text-muted-foreground hover:text-foreground">About</Link>
+    </nav>
+    <div className="flex items-center gap-1"><form action="/collections" className="hidden items-center gap-2 rounded-full border bg-secondary/60 px-3 py-1.5 lg:flex"><label htmlFor="header-search" className="sr-only">Search products</label><Search className="size-4 text-muted-foreground" /><input id="header-search" name="q" type="search" placeholder="Search" className="w-28 bg-transparent text-sm outline-none placeholder:text-muted-foreground" /></form>
+      <IconLink href="/collections" label="Search products" className="lg:hidden"><Search className="size-5" /></IconLink><IconLink href="/compare" label={`Compare, ${compare.size} items`} badge={compare.size} className="hidden sm:flex"><GitCompareArrows className="size-5" /></IconLink><IconLink href="/wishlist" label={`Wishlist, ${wishlist.size} items`} badge={wishlist.size}><Heart className="size-5" /></IconLink><button type="button" aria-label={`Open cart, ${count} items`} onClick={openCart} className="relative flex size-10 items-center justify-center rounded-full hover:bg-secondary"><ShoppingBag className="size-5" />{count > 0 && <span className="absolute -right-0.5 -top-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{count}</span>}</button><IconLink href="/login" label="Account" className="hidden sm:flex"><User className="size-5" /></IconLink>
+      <details className="relative md:hidden"><summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full hover:bg-secondary" aria-label="Open menu"><Menu className="size-5" /></summary><nav aria-label="Mobile navigation" className="absolute right-0 top-full mt-3 flex w-56 flex-col gap-1 rounded-2xl border bg-card p-3 shadow-xl">{[['Shop','/collections'],['Builds','/#builds'],['Configure','/#configure'],['Compare','/compare'],['Account','/login'],['About','/about'],['Contact','/contact']].map(([label, href]) => <Link className="rounded-xl px-3 py-2 text-sm hover:bg-secondary" href={href} key={href}>{label}</Link>)}</nav></details>
+    </div></div><CartDrawer products={products} /></header>
 }
-
-function IconButton({
-  label,
-  badge,
-  children,
-}: {
-  label: string
-  badge?: number
-  children: React.ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      className="relative flex size-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-secondary"
-    >
-      {children}
-      {badge ? (
-        <span className="absolute -right-0.5 -top-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
-          {badge}
-        </span>
-      ) : null}
-    </button>
-  )
+function IconLink({ href, label, badge, children, className = '' }: { href: string; label: string; badge?: number; children: React.ReactNode; className?: string }) {
+  return <Link href={href} aria-label={label} className={`relative flex size-10 items-center justify-center rounded-full text-foreground hover:bg-secondary ${className}`}>{children}{badge ? <span className="absolute -right-0.5 -top-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{badge}</span> : null}</Link>
 }
