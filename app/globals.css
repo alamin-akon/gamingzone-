@@ -37,25 +37,25 @@
 
 :root {
   color-scheme: dark;
-  --background: #0a0c08;
-  --foreground: #eef1ea;
-  --card: #13160f;
-  --card-foreground: #eef1ea;
-  --popover: #13160f;
-  --popover-foreground: #eef1ea;
-  --primary: #7ac70c;
-  --primary-foreground: #0a0c08;
-  --secondary: #1b1f16;
-  --secondary-foreground: #eef1ea;
-  --muted: #1b1f16;
-  --muted-foreground: #9aa091;
-  --accent: #1b1f16;
-  --accent-foreground: #eef1ea;
-  --titanium: #b8ab94;
+  --background: #0b0e0a;
+  --foreground: #eff1eb;
+  --card: #151913;
+  --card-foreground: #eff1eb;
+  --popover: #151913;
+  --popover-foreground: #eff1eb;
+  --primary: #b2e45b;
+  --primary-foreground: #0b0e0a;
+  --secondary: #1b2018;
+  --secondary-foreground: #eff1eb;
+  --muted: #1b2018;
+  --muted-foreground: #a1a69c;
+  --accent: #1b2018;
+  --accent-foreground: #eff1eb;
+  --titanium: #b9c0b3;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(238 241 234 / 0.08);
-  --input: rgb(238 241 234 / 0.12);
-  --ring: #7ac70c;
+  --border: rgb(239 241 235 / 0.1);
+  --input: rgb(239 241 235 / 0.15);
+  --ring: #b2e45b;
   --radius: 1rem;
 }
 
