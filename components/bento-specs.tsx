@@ -9,7 +9,7 @@ export function BentoSpecs() {
         <div data-reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="flex flex-col gap-2">
             <p className="text-sm text-primary">Architecture</p>
-            <h2 className="font-display text-4xl font-bold uppercase md:text-5xl text-balance">Another Masterpiece</h2>
+            <h2 className="font-display text-2xl font-bold uppercase text-balance sm:text-4xl md:text-5xl">Another Masterpiece</h2>
           </div>
           <p className="max-w-sm leading-relaxed text-muted-foreground">
             Third-gen RT cores, fourth-gen Tensor cores and a vapor chamber that keeps it whisper quiet under load.

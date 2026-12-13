@@ -32,7 +32,7 @@ export function Builds() {
       <div className="mx-auto flex max-w-7xl flex-col gap-10">
         <div data-reveal className="flex flex-col gap-2">
           <p className="text-sm text-primary">Ready solutions</p>
-          <h2 className="font-display text-4xl font-bold uppercase md:text-5xl text-balance">Our Recommendations</h2>
+          <h2 className="font-display text-2xl font-bold uppercase text-balance sm:text-4xl md:text-5xl">Our Recommendations</h2>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {tiers.map((tier) => (
